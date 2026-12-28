@@ -9,8 +9,10 @@ _Write this section: how to open the page on your computer (for now, open public
 
 ## How we work
 
-_Write this section: branch names, pull requests, reviews and the rules on main. Link to CONTRIBUTING.md._
-
+- `main` is protected by a ruleset: changes arrive only through pull requests, force pushes and deletion are blocked, and every conversation must be resolved before merging.
+- Branches are named *type/short-name* (`feature/closing-notice`, `fix/tuesday-typo`, `docs/contributing`).
+- Every pull request uses the template, is reviewed before merging (self-review while working alone, stated honestly), and is merged with **Create a merge commit**.
+- The full agreement is in [CONTRIBUTING.md](CONTRIBUTING.md).
 ## Merge conflict story
 
 _Write this section after the conflict practice: what clashed, how you resolved it, and how you checked the result._
