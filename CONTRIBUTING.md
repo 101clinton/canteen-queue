@@ -1,8 +1,7 @@
 # Contributing to Canteen Queue
 
-Thank you for helping. This page is the team's agreement on how changes reach `main`. Edit it so it says what your
-repository really does.
-
+Thank you for helping. This page is the team's agreement on how changes reach `main`. 
+ Merge only when it has been reviewed and every conversation is resolved.
 ## The short version
 
 1. Branch from an up-to-date `main`.
