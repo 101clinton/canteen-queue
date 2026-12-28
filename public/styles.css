@@ -32,3 +32,14 @@ th, td { padding: 0.5rem 0.75rem; border-bottom: 1px solid var(--line); text-ali
 thead th { color: var(--copy); font-weight: 600; }
 
 footer { margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid var(--line); }
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ink: #f9fafb;
+    --copy: #d1d5db;
+    --accent: #fbbf24;
+    --line: #374151;
+    --paper: #111827;
+    --card: #1f2937;
+  }
+}
