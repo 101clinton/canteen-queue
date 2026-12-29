@@ -17,4 +17,4 @@ Two branches changed the same line of `config/queue.json`: `lab/faster-counter` 
 
 ## Releases
 
-_Write this section: how versions are numbered, where the release notes are, and the latest release._
+Versions follow semantic versioning. The latest release is **v0.1.0** (2026-12-29), the canteen information page with the last-token notice and dark mode. Release notes are on the [Releases page](https://github.com/101clinton/canteen-queue/releases), and the full history is in [CHANGELOG.md](CHANGELOG.md).
