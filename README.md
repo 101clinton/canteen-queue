@@ -5,8 +5,7 @@ is their turn. This repository starts as the canteen's information page; the que
 
 ## Run it
 
-_Write this section: how to open the page on your computer (for now, open public/index.html in a browser)._
-
+Open `public/index.html` in a browser. There is nothing to install: the page is plain HTML and CSS, and the queue settings live in `config/queue.json`.
 ## How we work
 
 - `main` is protected by a ruleset: changes arrive only through pull requests, force pushes and deletion are blocked, and every conversation must be resolved before merging.
@@ -14,8 +13,7 @@ _Write this section: how to open the page on your computer (for now, open public
 - Every pull request uses the template, is reviewed before merging (self-review while working alone, stated honestly), and is merged with **Create a merge commit**.
 - The full agreement is in [CONTRIBUTING.md](CONTRIBUTING.md).
 ## Merge conflict story
-
-_Write this section after the conflict practice: what clashed, how you resolved it, and how you checked the result._
+Two branches changed the same line of `config/queue.json`: `lab/faster-counter` set `averageServiceSeconds` to 75 because two counters are open at lunch, and `lab/slower-counter` set it to 120 because the new thali takes longer to serve. I merged the faster-counter pull request (#8) first, and GitHub then told me the slower-counter pull request (#9) had conflicts that must be resolved. I resolved it on my computer by merging `main` into the branch, where Git showed both values between conflict markers and waited for my decision. Both reasons were true, so I resolved the value to 90 seconds, the original average, as a compromise between faster counters and a slower dish. Before pushing, I checked that no conflict markers remained and that the file was still valid JSON. Next time, I will agree shared settings like this in an issue before anyone edits them, so two branches do not change the same line in different ways.
 
 ## Releases
 
