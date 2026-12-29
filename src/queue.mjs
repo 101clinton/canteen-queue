@@ -5,7 +5,10 @@
 //   7 -> 'T007'    42 -> 'T042'    100 -> 'T100'    1234 -> 'T1234' (never cut digits off)
 //   Anything that is not a whole number of 1 or more (0, -3, 2.5, '7', NaN, null): throw a RangeError.
 export function formatToken(number) {
-  throw new Error(`TODO 1: formatToken(${number}) is not written yet`);
+  if (!Number.isInteger(number) || number < 1) {
+    throw new RangeError(`formatToken needs a whole number of 1 or more, got ${number}`);
+  }
+  return `T${String(number).padStart(3, '0')}`;
 }
 
 // TODO 2: estimateWait(ahead, averageSeconds) says how long someone will wait, in whole minutes, rounded UP.
@@ -15,9 +18,14 @@ export function formatToken(number) {
 //   ahead must be a whole number of 0 or more, and averageSeconds a whole number of 1 or more.
 //   Anything else (-1, 1.5, '2', 0 seconds...): throw a RangeError.
 export function estimateWait(ahead, averageSeconds) {
-  throw new Error(`TODO 2: estimateWait(${ahead}, ${averageSeconds}) is not written yet`);
+  if (!Number.isInteger(ahead) || ahead < 0) {
+    throw new RangeError(`estimateWait needs ahead as a whole number of 0 or more, got ${ahead}`);
+  }
+  if (!Number.isInteger(averageSeconds) || averageSeconds < 1) {
+    throw new RangeError(`estimateWait needs averageSeconds as a whole number of 1 or more, got ${averageSeconds}`);
+  }
+  return Math.ceil((ahead * averageSeconds) / 60);
 }
-
 // parseToken(text): the other way round, for addresses like /api/tokens/T042. 'T042' or 't42' -> 42; anything else -> null.
 export function parseToken(text) {
   const match = /^T(\d{1,6})$/i.exec(String(text).trim());
