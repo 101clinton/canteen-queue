@@ -8,7 +8,7 @@ export function formatToken(number) {
   if (!Number.isInteger(number) || number < 1) {
     throw new RangeError(`formatToken needs a whole number of 1 or more, got ${number}`);
   }
-  return `T${String(number).padStart(2, '0')}`;
+  return `T${String(number).padStart(3, '0')}`;
 }
 
 // TODO 2: estimateWait(ahead, averageSeconds) says how long someone will wait, in whole minutes, rounded UP.
