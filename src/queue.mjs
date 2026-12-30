@@ -40,3 +40,4 @@ const IST_OFFSET_MS = (5 * 60 + 30) * 60 * 1000;
 export function istDay(date = new Date()) {
   return new Date(date.getTime() + IST_OFFSET_MS).toISOString().slice(0, 10);
 }
+const unused = 42;
