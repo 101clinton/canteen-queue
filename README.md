@@ -18,3 +18,38 @@ Two branches changed the same line of `config/queue.json`: `lab/faster-counter` 
 ## Releases
 
 Versions follow semantic versioning. The latest release is **v0.1.0** (2026-12-29), the canteen information page with the last-token notice and dark mode. Release notes are on the [Releases page](https://github.com/101clinton/canteen-queue/releases), and the full history is in [CHANGELOG.md](CHANGELOG.md).
+## Continuous integration
+
+![CI](https://github.com/101clinton/canteen-queue/actions/workflows/ci.yml/badge.svg)
+
+Every push to main and every pull request runs `.github/workflows/ci.yml` on GitHub Actions:
+
+1. Install Node.js 26 and the exact dependencies (`npm ci`, with npm's downloads cached).
+2. Lint with ESLint (`npm run lint`).
+3. Run the 30 tests with coverage (`npm run coverage`); the run fails below 80% of lines.
+4. Show the coverage table on the run's summary page and keep `lcov.info` for 7 days.
+
+The check **Lint and test** is required by the ruleset on main: a pull request cannot merge until it passes.
+
+### Evidence
+
+| What | Link |
+|---|---|
+| A failing run: the two TODO functions in `src/queue.mjs` were not written yet, so 12 of 30 tests failed | https://github.com/101clinton/canteen-queue/actions/runs/52514183741 |
+| A passing run after writing `formatToken` and `estimateWait` | https://github.com/101clinton/canteen-queue/actions/runs/52545026400 |
+| A pull request blocked by the required check | https://github.com/101clinton/canteen-queue/pull/15 |
+| The run that restored the cache (`Cache restored from key: node-cache-...`) | https://github.com/101clinton/canteen-queue/actions/runs/52753882336 |
+
+### Numbers
+
+| Measure | Value |
+|---|---|
+| Install steps before caching (s) | 7 (Install Node.js 5 + npm ci 2) |
+| Install steps with the cache restored (s) | 2 (Install Node.js 1 + npm ci 1) |
+| Line coverage | 98.4% |
+| Branch coverage | 92.7% |
+
+### What I learned
+
+The failing run was useful evidence, not a mistake to hide: it proved the pipeline catches broken code before merge, and making the check required turned that warning into a real gate. Caching saved only a few seconds because this project has few packages, so the honest numbers matter more than a big claim. Coverage is high, but `src/server.mjs` is not counted because no test starts the real server, so 98.4% means 98.4% of the loaded lines. I also learned YAML indentation is structure: two pushes failed instantly until the workflow file was rewritten with correct spacing. Next I would add a deployment step after the tests pass.
+
