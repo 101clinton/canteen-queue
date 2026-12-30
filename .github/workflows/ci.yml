@@ -1,3 +1,4 @@
+# CI checks every push and pull request.
 # CI for Canteen Queue: lint and test every push to main and every pull request.
 # Task 2 asks you to add two things to this file (search for TODO): dependency caching and a coverage report.
 name: CI
