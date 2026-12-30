@@ -25,6 +25,7 @@ jobs:
         uses: actions/setup-node@v7
         with:
           node-version: 26
+          cache: npm
           # TODO (step 4): keep npm's downloads between runs. Add one line here:  cache: npm
 
       - name: Install exactly what package-lock.json lists
